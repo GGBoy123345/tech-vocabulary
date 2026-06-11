@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "lastUpdated": "2026-06-07",
+  "version": "1.1",
+  "lastUpdated": "2026-06-11",
   "patterns": [
     {
       "id": "button-not-working",
@@ -201,6 +201,86 @@
       "terms": ["文件上传异常", "文件大小限制", "MIME 类型验证", "存储空间不足"],
       "nextAsk": "文件上传失败如何排查？请检查文件大小、格式限制、服务器配置",
       "context": "常见原因：文件超过大小限制、格式不支持、服务器存储满"
+    },
+    {
+      "id": "sql-slow-query",
+      "keywords": ["查询很慢", "SQL执行慢", "数据库响应慢", "查询超时", "查询卡住"],
+      "category": "database",
+      "terms": ["慢查询", "SQL 性能优化", "查询执行计划", "索引缺失"],
+      "nextAsk": "SQL 查询慢如何优化？请检查执行计划、索引使用、查询语句",
+      "context": "常见原因：缺少索引、全表扫描、查询语句低效、数据量过大"
+    },
+    {
+      "id": "database-deadlock",
+      "keywords": ["死锁", "数据库锁死", "事务卡住", "锁等待超时"],
+      "category": "database",
+      "terms": ["数据库死锁", "事务锁冲突", "锁等待超时", "死锁检测"],
+      "nextAsk": "数据库死锁如何排查？请检查事务顺序、锁竞争、隔离级别",
+      "context": "常见原因：事务顺序不一致、锁竞争激烈、隔离级别设置不当"
+    },
+    {
+      "id": "index-not-working",
+      "keywords": ["索引没生效", "索引失效", "没走索引", "索引没用"],
+      "category": "database",
+      "terms": ["索引失效", "索引选择性", "复合索引", "覆盖索引"],
+      "nextAsk": "索引失效如何排查？请检查查询条件、索引设计、数据分布",
+      "context": "常见原因：查询条件不匹配、函数操作列、数据分布不均、索引设计不合理"
+    },
+    {
+      "id": "xss-attack",
+      "keywords": ["XSS攻击", "脚本注入", "恶意脚本", "跨站脚本"],
+      "category": "security",
+      "terms": ["XSS 跨站脚本攻击", "输入过滤", "输出编码", "CSP 内容安全策略"],
+      "nextAsk": "XSS 漏洞如何排查？请检查输入过滤、输出编码、CSP 配置",
+      "context": "常见原因：未过滤用户输入、未编码输出、CSP 配置缺失"
+    },
+    {
+      "id": "csrf-attack",
+      "keywords": ["CSRF攻击", "跨站请求伪造", "伪造请求", "CSRF漏洞"],
+      "category": "security",
+      "terms": ["CSRF 跨站请求伪造", "Token 验证", "SameSite Cookie", "Referer 检查"],
+      "nextAsk": "CSRF 漏洞如何防护？请检查 Token 验证、Cookie 属性、请求来源检查",
+      "context": "常见原因：缺少 CSRF Token、Cookie SameSite 未设置、未验证请求来源"
+    },
+    {
+      "id": "react-not-updating",
+      "keywords": ["React不更新", "组件没刷新", "状态没变", "页面没反应"],
+      "category": "framework",
+      "terms": ["React 状态更新", "不可变数据", "shouldComponentUpdate", "React.memo"],
+      "nextAsk": "React 组件不更新如何排查？请检查状态更新方式、纯组件、数据不可变性",
+      "context": "常见原因：直接修改状态、未使用展开运算符、PureComponent 误用"
+    },
+    {
+      "id": "vue-reactivity-lost",
+      "keywords": ["Vue响应式失效", "数据变了页面没变", "响应式丢失", "视图不更新"],
+      "category": "framework",
+      "terms": ["Vue 响应式系统", "Vue.set", "对象新增属性", "数组变异方法"],
+      "nextAsk": "Vue 响应式失效如何排查？请检查数据响应式、Vue.set 使用、数组方法",
+      "context": "常见原因：新增对象属性未用 Vue.set、数组索引赋值、响应式数据丢失"
+    },
+    {
+      "id": "nextjs-routing",
+      "keywords": ["Next.js路由问题", "页面跳转失败", "路由不生效", "404页面"],
+      "category": "framework",
+      "terms": ["Next.js 文件路由", "动态路由", "路由守卫", "中间件"],
+      "nextAsk": "Next.js 路由问题如何排查？请检查文件结构、动态路由、中间件配置",
+      "context": "常见原因：文件命名错误、动态路由参数缺失、中间件配置不当"
+    },
+    {
+      "id": "docker-build-fail",
+      "keywords": ["Docker构建失败", "镜像构建报错", "Dockerfile错误", "构建镜像失败"],
+      "category": "devops",
+      "terms": ["Docker 构建错误", "镜像层缓存", "多阶段构建", "Dockerfile 语法"],
+      "nextAsk": "Docker 构建失败如何排查？请检查 Dockerfile 语法、构建上下文、缓存策略",
+      "context": "常见原因：Dockerfile 语法错误、构建上下文过大、依赖安装失败"
+    },
+    {
+      "id": "cicd-pipeline-fail",
+      "keywords": ["CI/CD失败", "流水线报错", "自动化部署失败", "构建流水线错误"],
+      "category": "devops",
+      "terms": ["CI/CD 流水线", "持续集成失败", "部署流水线", "构建阶段错误"],
+      "nextAsk": "CI/CD 流水线失败如何排查？请检查构建日志、环境配置、依赖版本",
+      "context": "常见原因：构建脚本错误、环境变量缺失、依赖安装失败、测试不通过"
     }
   ]
 }
